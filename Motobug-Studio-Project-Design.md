@@ -12,10 +12,12 @@ Project/
     - tiles.mbtiles
     - level1.mblvl
     - level2.mblvl
-- Pkg/
+- pkg/
   - defaultitems.mbitm
   - springs.mbitm
   - enemies.mbitm
+- res/
+  - insert resources here
 - Project.mbproj
 
 ## file types: (all ASCII)
@@ -73,6 +75,6 @@ enemy(1,2,3)
 
 ***.mbitm** – defines in-game items like springs, enemies, platforms, rings, and anything else that isn't a tile or player. These should be usable as "expansion packs." Contains JavaScript code defining the item’s behaviors as well as mapping information to tell Motobug Studio how to configure it in the JavaScript level files.
 
-***.mbproj** – the main project file contains references to all the relevant files, as well as Zone order, backgrounds, and other important info for the final game.
+***.mbproj** – the main project file contains references to necessary files, as well as Zone order, backgrounds, and other important info for the final game. Currently used only as a placeholder to mark the root of the project.
 
 
