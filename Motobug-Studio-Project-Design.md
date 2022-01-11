@@ -76,10 +76,36 @@ spring(1,2,3)
 enemy(1,2,3)
 ```
 
-##.mbitm
+## .mbitm
+
 defines in-game items like springs, enemies, platforms, rings, and anything else that isn't a tile or player. These should be usable as "expansion packs." Contains JavaScript code defining the item’s behaviors as well as mapping information to tell Motobug Studio how to configure it in the JavaScript level files.
 
-##.mbproj
+These files are in XML format.
+
+every item *MUST* have an x position, y position, width, and height.
+
+### hierarchy
+
+here is the basic hierarchy for a .mbitm file:
+- itemset (all items should be in this tag)
+  - item (contains all information pertaining to the item)
+    - name (contains the name of the item, as displayed in MBS)
+    - parameters (contains information about the parameters of the item's constructor, including types)
+      - pmr (represents one parameter)
+        - name (name of parameter)
+        - type (the type of the parameter)
+    - display (represents how the item is displayed in MBS. Currently, only colored rectangles are supported)
+      - rect (draws a rectangle with the item's x, y, width, and height)
+        - color (the color of the rectangle in "(r,g,b)" format, or optionally "(r,g,b,a)")
+    - format (a formatting string for the item's constructor. Parameters must be the names of parameters defined above. Four of the parameters **MUST** be x-position, y-position, width, and height)
+    - code (contains the code that defines the item. This is optional if the item is already defined elsewhere in Motobug engine. do note that "<" and ">" aren't allowed here, due to XML. Replace these with "&lt;" and "&gt;". 
+
+### Example
+
+An example can be seen [here](https://github.com/coderman64/motobug-engine-designer/blob/master/res/default.mbitm). Do note that it does not contain any `<code>` blocks, since it defines only items that come default with Motobug Engine. 
+
+## .mbproj
+
 the main project file contains references to necessary files, as well as Zone order, backgrounds, and other important info for the final game. Currently used only as a placeholder to mark the root of the project.
 
 
