@@ -20,9 +20,10 @@ Project/
   - insert resources here
 - Project.mbproj
 
-## file types: (all ASCII)
+# file types: (all ASCII)
 
-***.mbtiles**– defines a particular tile set, including the image names, masks (if applicable), and scanning parameters
+## .mbtiles
+defines a particular tile set, including the image names, masks (if applicable), and scanning parameters
 
 ### Format
 should mirror the format that the tile scanner uses in the Motobug engine. Generally in the form:
@@ -60,8 +61,10 @@ s>res/Level/CrystalGeyser/iceTile-ocurveNE.png
 #sw>res/Level/CrystalGeyser/iceTile-curveNE.png
 ```
 
-***.mblvl** – defines a particular level design, including tile layout and item types/locations. Requires relevant
+## .mblvl
+defines a particular level design, including tile layout and item types/locations. Requires relevant
 mbtiles and mbitm files to be in the proper places
+
 ### Example:
 ```
 TILESET: Tiles.mbtiles
@@ -73,8 +76,10 @@ spring(1,2,3)
 enemy(1,2,3)
 ```
 
-***.mbitm** – defines in-game items like springs, enemies, platforms, rings, and anything else that isn't a tile or player. These should be usable as "expansion packs." Contains JavaScript code defining the item’s behaviors as well as mapping information to tell Motobug Studio how to configure it in the JavaScript level files.
+##.mbitm
+defines in-game items like springs, enemies, platforms, rings, and anything else that isn't a tile or player. These should be usable as "expansion packs." Contains JavaScript code defining the item’s behaviors as well as mapping information to tell Motobug Studio how to configure it in the JavaScript level files.
 
-***.mbproj** – the main project file contains references to necessary files, as well as Zone order, backgrounds, and other important info for the final game. Currently used only as a placeholder to mark the root of the project.
+##.mbproj
+the main project file contains references to necessary files, as well as Zone order, backgrounds, and other important info for the final game. Currently used only as a placeholder to mark the root of the project.
 
 
